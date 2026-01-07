@@ -1,64 +1,657 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TruGenie - Real Estate Operating Layer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
-    <style>
-      body {
-        font-family: 'Inter', sans-serif;
-      }
-      /* Custom scrollbar for better aesthetics */
-      ::-webkit-scrollbar {
-        width: 8px;
-      }
-      ::-webkit-scrollbar-track {
-        background: #f1f1f1;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #cbd5e1;
-        border-radius: 4px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #94a3b8;
-      }
-    </style>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              truBlue: '#0F172A',
-              truOrange: '#F97316',
-              truLightBlue: '#EFF6FF',
-            },
-            fontFamily: {
-              serif: ['Merriweather', 'serif'],
-              sans: ['Inter', 'sans-serif'],
-            }
-          }
-        }
-      }
-    </script>
-  <script type="importmap">
-{
-  "imports": {
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "react": "https://esm.sh/react@^19.2.3",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "framer-motion": "https://esm.sh/framer-motion@^12.24.7",
-    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TruGenie - Real Estate Operating Layer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="main.js" defer></script>
 </head>
-  <body>
-    <div id="root"></div>
-  <script type="module" src="/index.tsx"></script>
+
+<body>
+  <nav class="site-nav" data-nav>
+    <div class="container nav__inner">
+      <button class="nav__brand" type="button" data-scroll-top aria-label="Scroll to top">
+        <span class="brand-icon">
+          <img src="assets/images/logo-reverse.png" alt="TruGenie logo" class="brand-icon__img brand-icon__img--reverse" />
+          <img src="assets/images/logo.png" alt="TruGenie logo" class="brand-icon__img brand-icon__img--normal" />
+        </span>
+      </button>
+
+      <div class="nav__links">
+        <a class="nav__link" href="#about" data-scroll-target="#about">About Us</a>
+        <a class="nav__link" href="#" data-scroll-target="">
+          Resources
+          <svg class="icon icon--chevron" aria-hidden="true">
+            <use href="#icon-chevron-down"></use>
+          </svg>
+        </a>
+        <a class="nav__link" href="#product-stack" data-scroll-target="#product-stack">
+          Product &amp; Services
+          <svg class="icon icon--chevron" aria-hidden="true">
+            <use href="#icon-chevron-down"></use>
+          </svg>
+        </a>
+        <a class="nav__link" href="#">Careers</a>
+        <button class="btn btn--primary" type="button">Contact Us</button>
+      </div>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-mobile">
+        <svg class="icon icon--menu" aria-hidden="true">
+          <use href="#icon-menu"></use>
+        </svg>
+        <svg class="icon icon--close" aria-hidden="true">
+          <use href="#icon-x"></use>
+        </svg>
+      </button>
+    </div>
+
+    <div class="nav__mobile" id="nav-mobile">
+      <a class="nav__mobile-link" href="#about" data-scroll-target="#about">About Us</a>
+      <a class="nav__mobile-link" href="#" data-scroll-target="">Resources</a>
+      <a class="nav__mobile-link" href="#product-stack" data-scroll-target="#product-stack">Product &amp; Services</a>
+      <a class="nav__mobile-link" href="#">Careers</a>
+      <button class="btn btn--primary btn--full" type="button">Contact Us</button>
+    </div>
+  </nav>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero__bg" role="presentation"></div>
+      <div class="container hero__content">
+        <div class="hero__text">
+          <h1 class="hero__title" data-reveal="up">
+            The Operating Layer for Modern Real Estate
+          </h1>
+          <p class="hero__lead" data-reveal="up" style="--delay: 0.2s">
+            A cloud-native platform connecting assets, projects, and capital through live data, advanced analytics, and
+            unified control across the real estate lifecycle.
+          </p>
+          <div data-reveal="up" style="--delay: 0.4s">
+            <button class="btn btn--ghost" type="button">
+              <span>Get in Touch</span>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-arrow-right"></use>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="container">
+        <div class="stats__grid">
+          <div class="stat" data-reveal="up">
+            <h3 class="stat__value">$4Bn+</h3>
+            <p class="stat__label">in assets</p>
+          </div>
+          <div class="stat" data-reveal="up" style="--delay: 0.2s">
+            <h3 class="stat__value">~200 M</h3>
+            <p class="stat__label">million sq ft overseeing valued</p>
+          </div>
+          <div class="stat" data-reveal="up" style="--delay: 0.4s">
+            <h3 class="stat__value">~$5Bn</h3>
+            <p class="stat__label">across the USA and India</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about__grid">
+        <div class="about__text" data-reveal="left">
+          <h2 class="section-heading">
+            A Unified Operating Layer for Institutional Real Estate
+          </h2>
+          <div class="about__copy">
+            <p>
+              TruGenie is an AI-enabled asset lifecycle management platform designed for real estate capital providers
+              and developers. It replaces fragmented spreadsheets and legacy systems with a single source of truth
+              across construction, cash flows, sales, operations, compliance, and ESG.
+            </p>
+            <p>
+              Enabling data-driven decision-making and proactive risk management, TruGenie delivers scalable portfolio
+              oversight across geographies and asset classes, helping stakeholders manage more assets with greater
+              control and transparency.
+            </p>
+          </div>
+        </div>
+        <div class="about__media" data-reveal="right">
+          <div class="about__video">
+            <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?q=80&w=2070&auto=format&fit=crop"
+              alt="Smart City Technology" />
+            <div class="about__video-overlay"></div>
+            <div class="about__play">
+              <div class="about__play-button">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-play"></use>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trusted">
+      <div class="container trusted__intro">
+        <p>TruGenie is trusted by</p>
+      </div>
+      <div class="trusted__marquee">
+        <div class="trusted__fade trusted__fade--left"></div>
+        <div class="trusted__fade trusted__fade--right"></div>
+        <div class="trusted__track">
+          <span class="trusted__logo">Brookfield</span>
+          <span class="trusted__logo">UPES</span>
+          <span class="trusted__logo">Merusri</span>
+          <span class="trusted__logo">HCLTech</span>
+          <span class="trusted__logo">Clearpack</span>
+          <span class="trusted__logo">SBICAP</span>
+          <span class="trusted__logo">ICICI Venture</span>
+          <span class="trusted__logo">Transcon</span>
+          <span class="trusted__logo">UPES</span>
+          <span class="trusted__logo">Merusri</span>
+          <span class="trusted__logo">HCLTech</span>
+          <span class="trusted__logo">Clearpack</span>
+          <span class="trusted__logo">Brookfield</span>
+          <span class="trusted__logo">UPES</span>
+          <span class="trusted__logo">Merusri</span>
+          <span class="trusted__logo">HCLTech</span>
+          <span class="trusted__logo">Clearpack</span>
+          <span class="trusted__logo">SBICAP</span>
+          <span class="trusted__logo">ICICI Venture</span>
+          <span class="trusted__logo">Transcon</span>
+          <span class="trusted__logo">UPES</span>
+          <span class="trusted__logo">Merusri</span>
+          <span class="trusted__logo">HCLTech</span>
+          <span class="trusted__logo">Clearpack</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container">
+        <div class="section-title">
+          <h2>Why TruGenie</h2>
+        </div>
+        <div class="features__grid">
+          <article class="feature-card" data-reveal="up">
+            <div class="feature-card__icon">
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-zap"></use>
+              </svg>
+            </div>
+            <h3>Comprehensive Project Management</h3>
+            <p>End-to-end solutions covering design, procurement, construction, and quality control.</p>
+          </article>
+          <article class="feature-card" data-reveal="up" style="--delay: 0.1s">
+            <div class="feature-card__icon">
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-shield"></use>
+              </svg>
+            </div>
+            <h3>Safety and Compliance</h3>
+            <p>Integrated regulatory compliance and risk mitigation across all project phases.</p>
+          </article>
+          <article class="feature-card" data-reveal="up" style="--delay: 0.2s">
+            <div class="feature-card__icon">
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-bar-chart-3"></use>
+              </svg>
+            </div>
+            <h3>Cost and Schedule Control</h3>
+            <p>Advanced mechanisms to prevent cost overruns and schedule delays during execution.</p>
+          </article>
+          <article class="feature-card" data-reveal="up" style="--delay: 0.3s">
+            <div class="feature-card__icon">
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-clock"></use>
+              </svg>
+            </div>
+            <h3>Structured Project Close-Out</h3>
+            <p>Ensuring smooth and effective project completion with full documentation management.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-stack" id="product-stack">
+      <div class="container">
+        <div class="section-title section-title--light">
+          <h2>TruGenie Product Stack</h2>
+        </div>
+
+        <div class="product-slider" id="product-slider">
+          <div class="product-slide is-active" data-index="0" aria-hidden="false">
+            <div class="product-slide__bg"
+              style="background-image: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop');">
+            </div>
+            <div class="product-slide__shade"></div>
+            <div class="product-slide__shade product-slide__shade--mobile"></div>
+            <div class="product-slide__content">
+              <div class="product-card">
+                <div class="product-dots" role="tablist">
+                  <button class="product-dot is-active" type="button" data-slide="0"
+                    aria-label="Go to slide 1"></button>
+                  <button class="product-dot" type="button" data-slide="1" aria-label="Go to slide 2"></button>
+                  <button class="product-dot" type="button" data-slide="2" aria-label="Go to slide 3"></button>
+                </div>
+                <span class="pill">Platform</span>
+                <h3 class="product-card__title">TruGenie</h3>
+                <p class="product-card__desc">
+                  AI-enabled asset lifecycle platform delivering unified visibility across construction, cash flows,
+                  sales, operations, and compliance with real-time analytics and governance.
+                </p>
+                <ul class="product-list">
+                  <li>
+                    <span class="product-list__icon">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#icon-eye"></use>
+                      </svg>
+                    </span>
+                    <span>Real-time portfolio visibility</span>
+                  </li>
+                  <li>
+                    <span class="product-list__icon">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#icon-refresh-ccw"></use>
+                      </svg>
+                    </span>
+                    <span>Predictive delay &amp; overrun analysis</span>
+                  </li>
+                  <li>
+                    <span class="product-list__icon">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#icon-coins"></use>
+                      </svg>
+                    </span>
+                    <span>Cash-flow cover &amp; stress testing</span>
+                  </li>
+                  <li>
+                    <span class="product-list__icon">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#icon-shield-check"></use>
+                      </svg>
+                    </span>
+                    <span>ESG &amp; compliance tracking</span>
+                  </li>
+                </ul>
+                <button class="btn btn--muted" type="button">
+                  Get in Touch
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#icon-arrow-right"></use>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-slide" data-index="1" aria-hidden="true">
+            <div class="product-slide__bg"
+              style="background-image: url('https://images.unsplash.com/photo-1581094794329-cd1096a7a2e8?q=80&w=2070&auto=format&fit=crop');">
+            </div>
+            <div class="product-slide__shade"></div>
+            <div class="product-slide__shade product-slide__shade--mobile"></div>
+            <div class="product-slide__content">
+              <div class="product-card">
+                <div class="product-dots" role="tablist">
+                  <button class="product-dot is-active" type="button" data-slide="0"
+                    aria-label="Go to slide 1"></button>
+                  <button class="product-dot" type="button" data-slide="1" aria-label="Go to slide 2"></button>
+                  <button class="product-dot" type="button" data-slide="2" aria-label="Go to slide 3"></button>
+                </div>
+                <span class="pill">Procurement</span>
+                <h3 class="product-card__title">TruProcure</h3>
+                <p class="product-card__desc">
+                  Seamlessly connect with vendors, manage inventory, and automate purchase orders to streamline your
+                  supply chain and reduce material wastage significantly.
+                </p>
+                <ul class="product-list">
+                  <li>
+                    <span class="product-list__icon">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#icon-users"></use>
+                      </svg>
+                    </span>
+                    <span>Vendor portal &amp; performance rating</span>
+                  </li>
+                  <li>
+                    <span class="product-list__icon">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#icon-file-text"></use>
+                      </svg>
+                    </span>
+                    <span>Automated PO &amp; Invoice processing</span>
+                  </li>
+                  <li>
+                    <span class="product-list__icon">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#icon-pie-chart"></use>
+                      </svg>
+                    </span>
+                    <span>Cost benchmarking analytics</span>
+                  </li>
+                  <li>
+                    <span class="product-list__icon">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#icon-hard-hat"></use>
+                      </svg>
+                    </span>
+                    <span>Material inventory tracking</span>
+                  </li>
+                </ul>
+                <button class="btn btn--muted" type="button">
+                  Get in Touch
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#icon-arrow-right"></use>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-slide" data-index="2" aria-hidden="true">
+            <div class="product-slide__bg"
+              style="background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=2073&auto=format&fit=crop');">
+            </div>
+            <div class="product-slide__shade"></div>
+            <div class="product-slide__shade product-slide__shade--mobile"></div>
+            <div class="product-slide__content">
+              <div class="product-card">
+                <div class="product-dots" role="tablist">
+                  <button class="product-dot is-active" type="button" data-slide="0"
+                    aria-label="Go to slide 1"></button>
+                  <button class="product-dot" type="button" data-slide="1" aria-label="Go to slide 2"></button>
+                  <button class="product-dot" type="button" data-slide="2" aria-label="Go to slide 3"></button>
+                </div>
+                <span class="pill">Sales</span>
+                <h3 class="product-card__title">TruSales</h3>
+                <p class="product-card__desc">
+                  Empower your sales team with dynamic inventory management, lead scoring AI, and customer portals that
+                  drive conversions and improve satisfaction.
+                </p>
+                <ul class="product-list">
+                  <li>
+                    <span class="product-list__icon">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#icon-pie-chart"></use>
+                      </svg>
+                    </span>
+                    <span>Dynamic pricing engine</span>
+                  </li>
+                  <li>
+                    <span class="product-list__icon">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#icon-users"></use>
+                      </svg>
+                    </span>
+                    <span>Lead scoring &amp; CRM integration</span>
+                  </li>
+                  <li>
+                    <span class="product-list__icon">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#icon-file-text"></use>
+                      </svg>
+                    </span>
+                    <span>Digital documentation vault</span>
+                  </li>
+                  <li>
+                    <span class="product-list__icon">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#icon-eye"></use>
+                      </svg>
+                    </span>
+                    <span>Customer self-service portal</span>
+                  </li>
+                </ul>
+                <button class="btn btn--muted" type="button">
+                  Get in Touch
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#icon-arrow-right"></use>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta__content">
+        <h2>Ready for Transformation?</h2>
+        <p>
+          A cloud-based platform that brings asset owners, developers, and capital providers onto a single operating
+          layer to oversee and oversight and maximizing long-term.
+        </p>
+        <div class="cta__actions">
+          <button class="btn btn--outline" type="button">
+            Get in Touch
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-arrow-right"></use>
+            </svg>
+          </button>
+          <button class="btn btn--outline" type="button">
+            Get in Touch
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-arrow-right"></use>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="footer__logo">
+            <span class="brand-icon">
+              <img src="assets/images/logo-reverse.png" alt="TruGenie logo" class="brand-icon__img" />
+            </span>
+            <!-- Footer shows logo only; textual brand removed -->
+          </div>
+          <p>Real Estate Asset Management Services</p>
+          <div class="footer__socials">
+            <a href="#" aria-label="Facebook">
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-facebook"></use>
+              </svg>
+            </a>
+            <a href="#" aria-label="Twitter">
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-twitter"></use>
+              </svg>
+            </a>
+            <a href="#" aria-label="LinkedIn">
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-linkedin"></use>
+              </svg>
+            </a>
+            <a href="#" aria-label="Instagram">
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-instagram"></use>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__links">
+          <a href="#">Home</a>
+          <a href="#">Solutions</a>
+          <a href="#">Industries</a>
+        </div>
+
+        <div class="footer__links">
+          <a href="#">About</a>
+          <a href="#">Case Studies</a>
+        </div>
+
+        <div class="footer__address">
+          <svg class="icon icon--accent" aria-hidden="true">
+            <use href="#icon-map-pin"></use>
+          </svg>
+          <p>
+            321, SOLITAIRE CORPORATE PARK, ANDHERI GHATKOPAR LINK ROAD, CHAKALA, Chakala MIDC, Mumbai, Mumbai Suburban,
+            Maharashtra, 400093
+          </p>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>Ac 2025 Ion Exchange. All rights reserved.</p>
+        <div class="footer__legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <svg class="visually-hidden" aria-hidden="true" focusable="false">
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="m6 9 6 6 6-6"></path>
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M4 5h16"></path>
+      <path d="M4 12h16"></path>
+      <path d="M4 19h16"></path>
+    </symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M18 6 6 18"></path>
+      <path d="m6 6 12 12"></path>
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14"></path>
+      <path d="m12 5 7 7-7 7"></path>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path>
+    </symbol>
+    <symbol id="icon-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path
+        d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z">
+      </path>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path
+        d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z">
+      </path>
+    </symbol>
+    <symbol id="icon-bar-chart-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 3v16a2 2 0 0 0 2 2h16"></path>
+      <path d="M18 17V9"></path>
+      <path d="M13 17V5"></path>
+      <path d="M8 17v-3"></path>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 6v6l4 2"></path>
+      <circle cx="12" cy="12" r="10"></circle>
+    </symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0">
+      </path>
+      <circle cx="12" cy="12" r="3"></circle>
+    </symbol>
+    <symbol id="icon-refresh-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+      <path d="M3 3v5h5"></path>
+      <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+      <path d="M16 16h5v5"></path>
+    </symbol>
+    <symbol id="icon-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="8" cy="8" r="6"></circle>
+      <path d="M18.09 10.37A6 6 0 1 1 10.34 18"></path>
+      <path d="M7 6h1v4"></path>
+      <path d="m16.71 13.88.7.71-2.82 2.82"></path>
+    </symbol>
+    <symbol id="icon-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path
+        d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z">
+      </path>
+      <path d="m9 12 2 2 4-4"></path>
+    </symbol>
+    <symbol id="icon-pie-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z">
+      </path>
+      <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+    </symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+      <path d="M16 3.128a4 4 0 0 1 0 7.744"></path>
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+      <circle cx="9" cy="7" r="4"></circle>
+    </symbol>
+    <symbol id="icon-hard-hat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"></path>
+      <path d="M14 6a6 6 0 0 1 6 6v3"></path>
+      <path d="M4 15v-3a6 6 0 0 1 6-6"></path>
+      <rect x="2" y="15" width="20" height="4" rx="1"></rect>
+    </symbol>
+    <symbol id="icon-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path
+        d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z">
+      </path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+      <path d="M10 9H8"></path>
+      <path d="M16 13H8"></path>
+      <path d="M16 17H8"></path>
+    </symbol>
+    <symbol id="icon-facebook" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+    </symbol>
+    <symbol id="icon-twitter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path
+        d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z">
+      </path>
+    </symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+      <rect width="4" height="12" x="2" y="9"></rect>
+      <circle cx="4" cy="4" r="2"></circle>
+    </symbol>
+    <symbol id="icon-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+    </symbol>
+    <symbol id="icon-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+      </path>
+      <circle cx="12" cy="10" r="3"></circle>
+    </symbol>
+  </svg>
 </body>
+
 </html>
